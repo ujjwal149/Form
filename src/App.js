@@ -1,25 +1,49 @@
-import logo from './logo.svg';
+import { useState } from "react";
 import './App.css';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    const[contact,setContact]=useState({
+      fName:"",
+      lName:"",
+      email:""
+  
+    });
+  function handleChange(event){
+    
+    const{value, name} = event.target;
 
-export default App;
+    setContact(prevValue =>{
+      return{...prevValue,
+        [name]:value
+      }
+    });
+  }
+    return (
+      <div className="App">
+        <h1> Hello {contact.fName} {contact.lName} </h1>
+        <p>{contact.email}</p>
+        <form>
+          <input
+          name="fName"
+          onChange={handleChange}
+          placeholder="First Name"
+           value={contact.fName}
+          />
+          <input
+          name="lName"
+          onChange={handleChange}
+          placeholder="Last Name"
+           value={contact.lName}
+          />
+          <input
+          name="email"
+          onChange={handleChange}
+          placeholder="Email"
+          value={contact.email}
+          />
+          <button>Submit</button>
+        </form>
+      </div>
+    );
+  }
+  export default App;
